@@ -17,6 +17,7 @@
     --warn:      #ffb020;
     --info:      #8fa6c4;
     --accent:    #4aa3ff;
+  
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -208,6 +209,18 @@ button.primary {
     <span class="chip fail" id="chipFail">FAIL 0</span>
     <span class="chip warn" id="chipWarn">WARN 0</span>
   </div>
+</div>
+<div id="fwBox" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:10px 0;border:1px solid rgba(255,255,255,0.18);border-radius:10px;background:rgba(15,23,42,0.75);">
+  <div>
+    <div style="font-size:12px;opacity:0.85;">إصدار السوفت وير (Target FW)</div>
+    <div id="fwBadge" style="font-weight:700;font-size:14px;color:#38adff;">PS4 FW —</div>
+  </div>
+  <select id="fwSelect" style="padding:6px 10px;border-radius:8px;background:#1b2230;color:#ffffff;border:1px solid #35425c;">
+    <option value="auto">تلقائي (Auto)</option>
+    <option value="9.00">FW 9.00</option>
+    <option value="11.00">FW 11.00</option>
+    <option value="13.50">FW 13.50</option>
+  </select>
 </div>
 
 <!-- ================= TOOLBAR ================= -->
@@ -1326,6 +1339,28 @@ try {
 } catch (_) {}
 
 runAttempt();
+<script>
+(function () {
+  const badge = document.getElementById("fwBadge");
+  const select = document.getElementById("fwSelect");
+  if (!badge || !select) return;
+
+  function detectPs4Fw() {
+    const ua = navigator.userAgent || "";
+    const match = ua.match(/PlayStation 4[ /](\d+\.\d+)/i) || ua.match(/FW[ /]?(\d+\.\d+)/i);
+    return match ? match[1] : null;
+  }
+
+  function updateFwDisplay() {
+    const detected = detectPs4Fw();
+    const chosen = select.value === "auto" ? (detected || "9.00") : select.value;
+    badge.textContent = `PS4 FW ${chosen}`;
+    window.selectedTargetFw = chosen;
+  }
+
+  select.addEventListener("change", updateFwDisplay);
+  updateFwDisplay();
+})();
 </script>
 </body>
 </html>
