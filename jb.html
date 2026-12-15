@@ -1349,28 +1349,6 @@ try {
 } catch (_) {}
 
 runAttempt();
-<script>
-(function () {
-  const badge = document.getElementById("fwBadge");
-  const select = document.getElementById("fwSelect");
-  if (!badge || !select) return;
 
-  function detectPs4Fw() {
-    const ua = navigator.userAgent || "";
-    const match = ua.match(/PlayStation 4[ /](\d+\.\d+)/i) || ua.match(/FW[ /]?(\d+\.\d+)/i);
-    return match ? match[1] : null;
-  }
-
-  function updateFwDisplay() {
-    const detected = detectPs4Fw();
-    const chosen = select.value === "auto" ? (detected || "9.00") : select.value;
-    badge.textContent = `PS4 FW ${chosen}`;
-    window.selectedTargetFw = chosen;
-  }
-
-  select.addEventListener("change", updateFwDisplay);
-  updateFwDisplay();
-})();
-</script>
 </body>
 </html>
