@@ -202,12 +202,6 @@
 </div>
 
 <script>
-
-const params = new URLSearchParams(window.location.search);
-const selectedChain = params.get("chain") || "Auto";
-const selectedFw = params.get("fw") || "";
-const autoExploit = params.get("auto") === "1";
-
 "use strict";
 
 /* ============================================================
@@ -516,7 +510,7 @@ var LITE = Q.get("l") === "1";
  *  Add ?jb=1 to the URL to actually run the kernel jailbreak.
  *  This prevents the crash/reload loop caused by runJailbreak().
  * ------------------------------------------------------------------ */
-var RUN_JAILBREAK = (Q.get("jb") === "1") || autoExploit;
+var RUN_JAILBREAK = Q.get("jb") === "1";
 
 var REVISION = "genuine-u8-rw-3-1352";
 var K = 2;
@@ -608,9 +602,7 @@ var FW_LABEL = (function() {
     return "";
 })();
 
-var activeFw = selectedFw || FW_LABEL;
-var fwOffsets = PS4_OFFSETS[activeFw] || PS4_OFFSETS[FW_LABEL] || PS4_OFFSETS[""];
-
+var fwOffsets = PS4_OFFSETS[FW_LABEL] || PS4_OFFSETS[""];
 
 // ========== UTILITY ==========
 function mark(tag, extra) {
