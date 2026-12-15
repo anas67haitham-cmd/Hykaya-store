@@ -17,16 +17,13 @@
     --warn:      #ffb020;
     --info:      #8fa6c4;
     --accent:    #4aa3ff;
-  
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-  background: var(--bg) url("IMG_20261214_063752.jpg") center / cover no-repeat fixed;
-    
+    background: var(--bg);
     color: var(--text);
-    font: 16px/1.45 'Tahoma', 'Arial', sans-serif;
-    
+    font: 13px/1.45 'Courier New', ui-monospace, monospace;
     padding: 10px;
     height: 100vh;
     display: flex;
@@ -96,58 +93,33 @@
     border-radius: 6px;
     background: var(--panel2);
   }
-button {
-  font: inherit;
-  font-size: 13px;
-  font-weight: bold;
-  padding: 7px 12px;
-  color: #ffffff;
-  background: #1b2230;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 8px;
-  cursor: pointer;
-}
-button:hover { background: #253044; border-color: #35425c; }
-button:active { transform: translateY(1px); }
-button.primary {
-  background: #0095ff;
-  border-color: #38adff;
-  color: #ffffff;
-}
-#btnDownload {
-  background: #0095ff;
-  border-color: #38adff;
-  color: #ffffff;
-}
-#btnCopy {
-  background: #6f38e8;
-  border-color: #8f62f5;
-  color: #ffffff;
-}
-#btnClear {
-  background: #d92b2b;
-  border-color: #ff5252;
-  color: #ffffff;
-}
-
-
+  button {
+    font: inherit; font-size: 12px;
+    padding: 5px 10px;
+    color: var(--text);
+    background: #1b2230;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:hover { background: #253044; border-color: #35425c; }
+  button:active { transform: translateY(1px); }
+  button.primary { border-color: #1f4a7a; color: var(--accent); }
   #toolbar label { color: var(--dim); font-size: 11px; display: flex; align-items: center; gap: 4px; cursor: pointer; }
   #toolbar .spacer { flex: 1 1 auto; }
   #toolbar .meta { color: var(--dim); font-size: 11px; }
 
   /* ---------- CONSOLE ---------- */
- #consoleWrap {
-  height: 135px;
-  max-height: 135px;
-  flex: 0 0 auto;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: rgba(10, 14, 22, 0.82);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
+  #consoleWrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #05070a;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
   #consoleHead {
     padding: 5px 10px;
     background: var(--panel);
@@ -158,15 +130,13 @@ button.primary {
     display: flex; justify-content: space-between; gap: 8px;
   }
   #out {
-  height: 90px;
-  max-height: 90px;
-  overflow-y: auto;
-  padding: 6px 0;
-  font-size: 15px;
-  line-height: 1.4;
-  -webkit-overflow-scrolling: touch;}
-
-
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 6px 0;
+    font-size: 12px;
+    line-height: 1.4;
+    -webkit-overflow-scrolling: touch;
+  }
   .logline {
     display: flex;
     gap: 8px;
@@ -210,29 +180,6 @@ button.primary {
     <span class="chip warn" id="chipWarn">WARN 0</span>
   </div>
 </div>
-<div id="fwBox" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:10px 0;border:1px solid rgba(255,255,255,0.18);border-radius:10px;background:rgba(15,23,42,0.75);">
-  <div>
-    <div style="font-size:12px;opacity:0.85;">إصدار السوفت وير (Target FW)</div>
-    <div id="fwBadge" style="font-weight:700;font-size:14px;color:#38adff;">PS4 FW —</div>
-  </div>
-  <select id="fwSelect" style="padding:6px 10px;border-radius:8px;background:#1b2230;color:#ffffff;border:1px solid #35425c;">
-  <option value="auto">تلقائي (Auto)</option>
-  <option value="5.05">FW 5.05</option>
-  <option value="6.72">FW 6.72</option>
-  <option value="7.02">FW 7.02</option>
-  <option value="7.55">FW 7.55</option>
-  <option value="9.00">FW 9.00</option>
-  <option value="9.03">FW 9.03</option>
-  <option value="9.60">FW 9.60</option>
-  <option value="10.00">FW 10.00</option>
-  <option value="11.00">FW 11.00</option>
-  <option value="12.00">FW 12.00</option>
-  <option value="12.02">FW 12.02</option>
-  <option value="13.00">FW 13.00</option>
-  <option value="13.50">FW 13.50</option>
-  <option value="13.52">FW 13.52</option>
-  </select>
-</div>
 
 <!-- ================= TOOLBAR ================= -->
 <div id="toolbar">
@@ -243,13 +190,6 @@ button.primary {
   <label><input type="checkbox" id="chkAutoSave"> auto-save .txt on finish</label>
   <span class="spacer"></span>
   <span class="meta" id="toolbarMeta">rev —</span>
-<div style="margin:12px 0;padding:12px;border:1px solid rgba(255,255,255,0.2);border-radius:8px;display:flex;align-items:center;gap:12px;background:rgba(15,19,26,0.85);">
-  <img src="IMG_20261214_063752.jpg" alt="Hykaya Store" style="width:48px;height:48px;border-radius:6px;object-fit:contain;" />
-  <div>
-    <strong>Hykaya Store</strong> — رقم الهاتف: <strong>01288211198</strong>
-  </div>
-</div>
-
 </div>
 
 <!-- ================= CONSOLE ================= -->
@@ -670,7 +610,6 @@ var FW_LABEL = (function() {
 
 var activeFw = selectedFw || FW_LABEL;
 var fwOffsets = PS4_OFFSETS[activeFw] || PS4_OFFSETS[FW_LABEL] || PS4_OFFSETS[""];
-logLine("Hykaya Store - Tel: 01288211198", "info");
 
 
 // ========== UTILITY ==========
@@ -1350,6 +1289,6 @@ try {
 } catch (_) {}
 
 runAttempt();
-
+</script>
 </body>
 </html>
